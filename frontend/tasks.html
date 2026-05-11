@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задачи — Пернатые друзья</title>
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+    <header>
+        <h1>Управление задачами</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="birds.html">Каталог птиц</a>
+        <a href="excursions.html">Экскурсии</a>
+        <a href="tasks.html">Задачи</a>
+        <a href="users.html">Пользователи</a>
+        <a href="register.html">Регистрация</a>
+        <a href="login.html">Авторизация</a>
+    </nav>
+
+    <div class="container kanban-container">
+        <div id="notification-area" class="notification hidden"></div>
+
+        <h2>Доска планирования</h2>
+        <p>Используйте эту доску для распределения задач. Перетаскивайте карточки между колонками.</p>
+
+        <div class="task-controls">
+            <form id="add-task-form" onsubmit="event.preventDefault(); addTask(event)">
+                <input type="text" id="new-task-title" placeholder="Что нужно сделать?" required>
+                <button type="submit">Добавить</button>
+            </form>
+            <input type="text" id="search-task" placeholder="🔍 Поиск задач..." onkeyup="filterTasks()">
+        </div>
+
+        <div class="kanban-board">
+            <div class="kanban-column" data-status="todo">
+                <div class="column-header">
+                    <h3>К выполнению</h3>
+                    <span class="task-counter" id="count-todo">0</span>
+                </div>
+                <div class="task-list" id="list-todo"></div>
+            </div>
+
+            <div class="kanban-column" data-status="prep">
+                <div class="column-header">
+                    <h3>Подготовка</h3>
+                    <span class="task-counter" id="count-prep">0</span>
+                </div>
+                <div class="task-list" id="list-prep"></div>
+            </div>
+
+            <div class="kanban-column" data-status="progress">
+                <div class="column-header">
+                    <h3>В работе</h3>
+                    <span class="task-counter" id="count-progress">0</span>
+                </div>
+                <div class="task-list" id="list-progress"></div>
+            </div>
+
+            <div class="kanban-column" data-status="done">
+                <div class="column-header">
+                    <h3>Готово</h3>
+                    <span class="task-counter" id="count-done">0</span>
+                </div>
+                <div class="task-list" id="list-done"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=3"></script>
+    <script src="tasks.js?v=3"></script>
+</body>
+</html>
